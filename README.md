@@ -2,11 +2,11 @@
 
 **Verilog RTL generation from natural-language hardware specifications**
 
-VeriPhi is an AI/ML project that explores whether code language models can turn hardware specifications into Verilog register-transfer level (RTL) designs. The repository includes a [Python inference notebook](testing.ipynb) that loads a fine-tuned checkpoint and generates a candidate design from a text prompt.
+VeriPhi is an AI/ML project that explores whether code language models can turn hardware specifications into Verilog register-transfer level (RTL) designs. Start with the [4-bit adder inference notebook](testing.ipynb) to follow a hardware prompt through tokenization, generation, and decoding. The [fine-tuning notebook](Finetuning.ipynb) shows the training workflow.
 
 ## What the project demonstrates
 
-- **Domain fine-tuning.** The project used Microsoft Phi-2 to explore adapting a language model to Verilog generation.
+- **Domain fine-tuning.** The training notebook loads a subset of the Verilog_GitHub dataset and uses supervised fine-tuning to adapt a language model to Verilog generation.
 - **Model inference.** The notebook uses Hugging Face Transformers and PyTorch to tokenize a prompt, generate a response, and decode the output for inspection.
 - **Hardware-aware evaluation.** The broader project explored Phi-2, StarCoder2, and CodeGen. Syntax checks ask whether a candidate compiles. Testbench simulations ask whether it behaves as specified for the cases exercised.
 
@@ -21,7 +21,7 @@ python -m pip install jupyterlab torch transformers
 jupyter lab
 ```
 
-Open [`testing.ipynb`](testing.ipynb) and run the cells in order. The model and tokenizer download from Hugging Face on first use. The model-loading cell enables `trust_remote_code=True` for the checkpoint.
+Open [`testing.ipynb`](testing.ipynb) and run the cells in order. The inference notebook downloads its listed model checkpoint and tokenizer from Hugging Face on first use. The fine-tuning notebook references a different checkpoint in its inference cells. The model-loading cell enables `trust_remote_code=True`, which can execute code from the checkpoint repository. Review that code before running the notebook.
 
 The notebook starts with this prompt:
 
